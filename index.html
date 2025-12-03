@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desglose de Impuesto (15%)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+        }
+        .container {
+            max-width: 400px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        input, button {
+            width: 90%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .resultado {
+            margin-top: 20px;
+            padding: 10px;
+            border-top: 2px solid #eee;
+        }
+        .resultado p {
+            font-size: 1.1em;
+            margin: 5px 0;
+        }
+        .resultado strong {
+            color: #28a745;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>💰 Desglose 15% (Exento + Gravado)</h2>
+
+        <label for="totalFinal">Total Final con Impuesto:</label>
+        <input type="number" id="totalFinal" placeholder="Ej: 353" required>
+
+        <label for="valorExento">Valor Exento (sin impuesto):</label>
+        <input type="number" id="valorExento" placeholder="Ej: 100" required>
+
+        <button onclick="calcularDesglose()">Calcular Desglose</button>
+
+        <div id="resultados" class="resultado" style="display: none;">
+            <h3>Resultados:</h3>
+            <p>Valor Gravado (Base): <strong id="valorBase"></strong></p>
+            <p>Monto Impuesto (15%): <strong id="montoImpuesto"></strong></p>
+            <p>---</p>
+            <p>Comprobación (Exento + Base + Impuesto): <strong id="comprobacion"></strong></p>
+        </div>
+    </div>
+
+    <script>
+        function calcularDesglose() {
+            // 1. Obtener valores de entrada
+            const total = parseFloat(document.getElementById('totalFinal').value);
+            const exento = parseFloat(document.getElementById('valorExento').value);
+            
+            // Validar que los valores sean números válidos
+            if (isNaN(total) || isNaN(exento) || total <= 0 || exento < 0 || exento > total) {
+                alert('Por favor, ingrese valores válidos donde el Total Final sea mayor o igual al Valor Exento.');
+                return;
+            }
+
+            // 2. Ejecutar la lógica de desglose
+            const parteGravadaConImpuesto = total - exento;
+            
+            // Fórmula clave: Base = Parte con Impuesto / 1.15
+            const valorBaseGravado = parteGravadaConImpuesto / 1.15;
+            
+            // Cálculo del 15%
+            const montoImpuesto = valorBaseGravado * 0.15;
+
+            // 3. Comprobación (para asegurar que la suma es correcta)
+            const comprobacion = exento + valorBaseGravado + montoImpuesto;
+
+            // 4. Mostrar resultados
+            document.getElementById('valorBase').textContent = valorBaseGravado.toFixed(2);
+            document.getElementById('montoImpuesto').textContent = montoImpuesto.toFixed(2);
+            document.getElementById('comprobacion').textContent = comprobacion.toFixed(2);
+            document.getElementById('resultados').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
